@@ -13,7 +13,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-typstuml = { path = "../..", default-features = false, features = ["embed-typst"] }
+typstuml = { path = "../..", default-features = false, features = ["pdf"] }
 wasm-bindgen = "0.2"
 console_error_panic_hook = "0.1"
 

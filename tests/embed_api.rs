@@ -8,6 +8,21 @@ use typstuml::render::{render_source, Format};
 const SEQUENCE: &str = "@startuml\nAlice -> Bob: hello\n@enduml\n";
 
 #[test]
+fn pdf_path_inference_follows_pdf_support() {
+    assert_eq!(
+        Format::infer_from_path(std::path::Path::new("diagram.pdf")).is_some(),
+        cfg!(feature = "pdf"),
+    );
+}
+
+#[cfg(feature = "pdf")]
+#[test]
+fn renders_pdf_when_enabled() {
+    let rendered = render_source(SEQUENCE, Format::Pdf).expect("sequence renders as PDF");
+    assert!(rendered.bytes.starts_with(b"%PDF-"));
+}
+
+#[test]
 fn render_source_returns_in_memory_svg_and_size_from_a_worker_thread() {
     let untouched = tempfile::tempdir().expect("temporary observation directory");
 

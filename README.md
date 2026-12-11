@@ -30,6 +30,12 @@ cd typstuml
 cargo install --path .
 ```
 
+### Embed as a Rust library
+
+Disable the default features and enable `embed-typst` for SVG and PNG
+rendering. Enable `pdf` for PDF output. It includes `embed-typst`.
+The default CLI build and the browser bindings enable PDF support.
+
 ## Usage
 
 The CLI is subcommand-based. `compile` is the default — running

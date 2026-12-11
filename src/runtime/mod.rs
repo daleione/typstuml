@@ -45,6 +45,7 @@ pub use world::add_font;
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub enum Format {
     Svg,
+    #[cfg(feature = "pdf")]
     Pdf,
     /// PNG raster output. `scale` is pixels per typographic point — the
     /// argument typst's renderer takes directly. 2.0 (= 144 DPI) is the
@@ -68,6 +69,7 @@ impl Format {
             .as_deref()
         {
             Some("svg") => Some(Self::Svg),
+            #[cfg(feature = "pdf")]
             Some("pdf") => Some(Self::Pdf),
             Some("png") => Some(Self::Png {
                 scale: DEFAULT_PNG_SCALE,
@@ -139,6 +141,7 @@ pub fn render(typst_source: String, root: Option<PathBuf>, format: Format) -> Re
             typst::layout::Abs::pt(2.0),
         )
         .into_bytes(),
+        #[cfg(feature = "pdf")]
         Format::Pdf => typst_pdf::pdf(&document, &typst_pdf::PdfOptions::default())
             .map_err(|errors| typst_compile_error(&world, &errors))?,
         Format::Png { scale } => render_png(&document, scale, &mut warnings)?,

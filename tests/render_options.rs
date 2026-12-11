@@ -96,5 +96,5 @@ fn mixed_ir_document_has_distinct_painters_and_disjoint_probes() {
     .unwrap();
     assert!(output.contains("#cuca-layout("));
     assert!(output.contains("#flowchart-layout("));
-    typstuml::runtime::render(output, None, typstuml::runtime::Format::Pdf).unwrap();
+    typstuml::runtime::render(output, None, typstuml::runtime::Format::Svg).unwrap();
 }

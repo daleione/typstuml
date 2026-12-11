@@ -26,31 +26,26 @@ required-features = ["cli"]
 name = "typstuml"
 path = "src/lib.rs"
 
-# Dependencies shared by every target. The Typst crates, codegen helpers,
-# and the parsers are all wasm-friendly.
-#
-# The `typst*` crates are optional and gated behind the `embed-typst`
-# feature (enabled by the default `cli` feature). Disabling it strips out
-# `runtime::{world, render}` and the `runtime::measure::run` machinery —
-# leaving only the parser → IR → layout → codegen path plus the
-# `Measurement` / `MeasurementSet` data types. That trimmed surface is
-# what `crates/typstuml-plugin` builds against (see its Cargo.toml).
+# The `embed-typst` feature enables measurement and SVG/PNG rendering.
+# PDF output is available separately through the `pdf` feature.
+# The Typst plugin uses the parser, layout and codegen without embedding
+# the Typst runtime (see crates/typstuml-plugin/Cargo.toml).
 [features]
 default = ["cli", "embedded-fonts"]
 embed-typst = [
     "dep:typst",
     "dep:typst-layout",
     "dep:typst-svg",
-    "dep:typst-pdf",
     "dep:typst-render",
     "dep:include_dir",
     "dep:typst-kit",
 ]
+pdf = ["embed-typst", "dep:typst-pdf"]
 embedded-fonts = [
     "typst-kit?/embedded-fonts",
 ]
 cli = [
-    "embed-typst",
+    "pdf",
     "dep:clap",
     "dep:notify",
     "dep:notify-debouncer-full",
